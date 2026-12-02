@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Owner access uses one password (ADMIN_PASSWORD) checked server-side with an encrypted session cookie (src/lib/gate.server.ts); clients never sign in. Why: only the owner and clients use the app.
+- All tables are locked by RLS with no policies; every read/write goes through server functions in src/lib/app.functions.ts using the admin client. Why: no browser-side accounts exist.
+- Money is stored in paise (integers). Why: avoids rounding errors and matches Razorpay.
+- Invoice links (/invoice/<uuid>) are shared with clients; the unguessable id is the access key.
+- Payment QR is stored as a data URL in settings.qr_data_url (max ~1 MB).

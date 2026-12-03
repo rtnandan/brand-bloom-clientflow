@@ -17,39 +17,60 @@ export type Database = {
       clients: {
         Row: {
           access_links: string
+          approval_hours: string
+          communication_channel: string
           created_at: string
           deliverables: string
           designation: string
           email: string
           id: string
+          inspired_creators: string
           name: string
+          not_approved_action: string
           phone: string
+          posting_method: string
           purpose: string
+          target_90_days: string
+          target_audience: string
           vision: string
         }
         ComputedFields: never
         Insert: {
           access_links?: string
+          approval_hours?: string
+          communication_channel?: string
           created_at?: string
           deliverables?: string
           designation?: string
           email?: string
           id?: string
+          inspired_creators?: string
           name: string
+          not_approved_action?: string
           phone?: string
+          posting_method?: string
           purpose?: string
+          target_90_days?: string
+          target_audience?: string
           vision?: string
         }
         Update: {
           access_links?: string
+          approval_hours?: string
+          communication_channel?: string
           created_at?: string
           deliverables?: string
           designation?: string
           email?: string
           id?: string
+          inspired_creators?: string
           name?: string
+          not_approved_action?: string
           phone?: string
+          posting_method?: string
           purpose?: string
+          target_90_days?: string
+          target_audience?: string
           vision?: string
         }
         Relationships: []

@@ -35,3 +35,4 @@ use the editor.
 - Money is stored in paise (integers). Why: avoids rounding errors and matches Razorpay.
 - Invoice links (/invoice/<uuid>) are shared with clients; the unguessable id is the access key.
 - Payment QR is stored as a data URL in settings.qr_data_url (max ~1 MB).
+- Client intake choices and server-side validation are shared from src/lib/onboarding.ts. Why: the public form and trusted save function must accept the same fields.

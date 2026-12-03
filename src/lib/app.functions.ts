@@ -3,22 +3,16 @@ import { z } from "zod";
 import { getAdminSession, isAdmin, passwordMatches, requireAdmin } from "./gate.server";
 import { db, nextInvoiceNumber } from "./data.server";
 import type { InvoiceItem } from "./money";
-
-const clientSchema = z.object({
-  name: z.string().trim().min(1).max(200),
-  designation: z.string().trim().max(200),
-  purpose: z.string().trim().max(3000),
-  vision: z.string().trim().max(3000),
-  access_links: z.string().trim().max(3000),
-  phone: z.string().trim().max(40),
-  email: z.string().trim().max(200),
-  deliverables: z.string().trim().max(3000),
-});
+import { clientIntakeSchema } from "./onboarding";
 
 export const submitOnboarding = createServerFn({ method: "POST" })
-  .inputValidator((d) => clientSchema.parse(d))
+  .inputValidator((d) => clientIntakeSchema.parse(d))
   .handler(async ({ data }) => {
-    const { error } = await db.from("clients").insert(data);
+    const { purpose, ...client } = data;
+    const { error } = await db.from("clients").insert({
+      ...client,
+      purpose: purpose.join(", "),
+    });
     if (error) throw new Error("Could not save your details");
     return { ok: true };
   });

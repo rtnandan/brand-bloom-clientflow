@@ -232,7 +232,7 @@ function Clients({ data }: { data: Dash }) {
             <Button size="sm" variant="ghost" onClick={() => { if (confirm("Delete this client and their invoices?")) delM.mutate({ data: { table: "clients", id: c.id } }); }}>Delete</Button>
           </div>
           <dl className="mt-4 space-y-2 text-sm">
-            {([["Email", c.email], ["Phone", c.phone], ["Purpose", c.purpose], ["Vision", c.vision], ["Access links", c.access_links], ["Deliverables", c.deliverables]] as const).map(([k, v]) =>
+            {([["Personal email", c.email], ["Personal number", c.phone], ["Primary communication channel", c.communication_channel], ["Purpose", c.purpose], ["90-day target", c.target_90_days], ["Approval hours", c.approval_hours], ["If approval is late", c.not_approved_action], ["Posting method", c.posting_method], ["Inspired by", c.inspired_creators], ["Ideal audience", c.target_audience], ["Vision", c.vision], ["Access links", c.access_links], ["Expected deliverables", c.deliverables]] as const).map(([k, v]) =>
               v ? <div key={k}><dt className="font-medium">{k}</dt><dd className="whitespace-pre-wrap break-words text-muted-foreground">{v}</dd></div> : null)}
           </dl>
         </div>
